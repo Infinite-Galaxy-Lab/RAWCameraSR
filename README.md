@@ -2,6 +2,12 @@
 
 RAWCameraSR 是面向 Android 的手持 RAW 连拍超分辨率项目。它利用帧间亚像素位移重建 2× 宽高的图像。当前实现是可运行的桌面裁块原型，整图处理、Android 采集和移动端加速仍在规划中。
 
+## 免训练 RAW 超分
+
+`prototype/` 是可独立运行的 CPU 原型。它把连拍帧对齐到参考坐标，再通过 Bayer 采样和像素面积积分预测原始观测，用鲁棒残差反投影估计 2× 线性 RGB。整个流程仅需逐帧 DNG 或内置合成数据。训练模块复用同一套物理算子。
+
+求解器见 [reconstruction.py](prototype/src/rawcamera_sr/reconstruction.py)，桌面入口为 `rawcamera-sr`。
+
 ## 运行原型
 
 需要 Python 3.11 或更高版本和 `uv`。在仓库根目录运行：
